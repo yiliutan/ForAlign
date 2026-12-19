@@ -1,0 +1,44 @@
+# Copy this file next to your data and edit the four paths. Units are metres.
+# In Windows TOML, use forward slashes or single-quoted paths.
+# Heights are above the ground surface of each scan. Check them on your plot.
+[dls]
+ground = "../data/dls_ground.pcd"
+offground = "../data/dls_offground.pcd"
+height_min = 7.5
+height_max = 8.5
+resolution = 0.5
+sigma = 1.0
+min_samples = 100
+min_cluster_size = 3
+cluster_selection_epsilon = 0.5
+keep_fraction = 0.2
+weights = [0.1, 0.4, 0.5] # relative count, linearity, vertical alignment
+
+[tls]
+ground = "../data/tls_ground.pcd"
+offground = "../data/tls_offground.pcd"
+height_min = 4.5
+height_max = 5.0
+resolution = 0.5
+sigma = 1.0
+min_samples = 100
+min_cluster_size = 3
+cluster_selection_epsilon = 0.5
+keep_fraction = 0.2
+weights = [0.1, 0.4, 0.5] # relative count, linearity, vertical alignment
+
+[matching]
+neighbors = 3
+distance_threshold = 0.5
+angle_threshold_deg = 10
+
+# Used only with --refine. Start on a cropped plot before meshing a whole scan.
+[fine]
+voxel_size = 0.5
+max_depth = 4
+alpha = 0.05
+max_iterations = 15
+tolerance = 0.01
+# Optional. Choose for your point spacing and initial registration error.
+# downsample = 0.02
+# max_correspondence = 0.10
