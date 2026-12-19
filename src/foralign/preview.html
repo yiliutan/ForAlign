@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ForAlign · Registration preview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c1518;
+        --line: #2b3a3d;
+        --quiet: #9caeb1;
+        --teal: #6be0c6;
+        --gold: #ffad68;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: #eff7f6;
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1450px;
+        margin: auto;
+        padding: 24px 3vw;
+      }
+      header,
+      section,
+      nav,
+      .group,
+      footer,
+      .key {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      section,
+      footer {
+        justify-content: space-between;
+      }
+      header {
+        margin-bottom: 21px;
+      }
+      h1 {
+        margin: 0;
+        letter-spacing: -1px;
+        font-size: 25px;
+        line-height: 1.2;
+      }
+      small,
+      footer,
+      .legend {
+        color: var(--quiet);
+        font-size: 12px;
+      }
+      .tag,
+      .stat span,
+      summary {
+        letter-spacing: 0.105em;
+        text-transform: uppercase;
+        font: 600 11px system-ui;
+      }
+      .tag {
+        color: var(--teal);
+        border: 1px solid #32534f;
+        border-radius: 4px;
+        padding: 6px 9px;
+      }
+      nav {
+        padding: 4px;
+        gap: 3px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      button {
+        border: 1px solid transparent;
+        border-radius: 5px;
+        color: #becdcd;
+        background: none;
+        font: 500 13px system-ui;
+        padding: 7px 13px;
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        color: white;
+        background: #29393b;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: #304346;
+      }
+      #steps button[aria-pressed="true"] {
+        background: var(--teal);
+        color: #0c2520;
+        font-weight: 650;
+      }
+      #reset {
+        border: 1px solid var(--line);
+      }
+      figure {
+        margin: 12px 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #101e21;
+      }
+      canvas {
+        display: block;
+        touch-action: none;
+        width: 100%;
+        height: clamp(350px, 53vh, 780px);
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 11px 18px;
+        border-top: 1px solid var(--line);
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 550;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      input {
+        accent-color: currentColor;
+        margin: 0;
+        width: 15px;
+        height: 15px;
+        cursor: pointer;
+      }
+      #stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1px;
+        border: 1px solid var(--line);
+        background: var(--line);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .stat {
+        padding: 15px 18px;
+        background: #132124;
+      }
+      .stat span {
+        color: #a3b6b8;
+      }
+      .stat b {
+        display: block;
+        font-size: 22px;
+        letter-spacing: -0.45px;
+        font-weight: 550;
+        line-height: 1.6;
+        font-variant-numeric: tabular-nums;
+      }
+      details {
+        margin: 20px 0 12px;
+      }
+      summary {
+        color: #bfd0d2;
+        cursor: pointer;
+      }
+      pre {
+        font:
+          clamp(9px, 2.25vw, 14px)/1.7 ui-monospace,
+          monospace;
+        overflow: auto;
+      }
+      footer {
+        line-height: 1.6;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 720px) {
+        main {
+          padding: 14px;
+        }
+        #stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat {
+          padding: 10px;
+        }
+        .stat b {
+          font-size: 18px;
+        }
+        .stat:last-child:nth-child(odd) {
+          grid-column: 1/-1;
+        }
+        button {
+          padding: 6px 9px;
+        }
+        canvas {
+          height: 47vh;
+        }
+        header {
+          margin: 4px 0 14px;
+        }
+        .tag {
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="group">
+          <svg
+            aria-hidden="true"
+            width="40"
+            height="42"
+            viewBox="0 0 42 45"
+            fill="none"
+            stroke-width="2.4"
+            stroke-linejoin="round"
+          >
+            <path stroke="#6be0c6" d="M17 3 6 19h6L2 34h30L22 19h6Z M17 34v8" />
+            <path stroke="#ffad68" d="M27 10 19 23h4l-8 12h25l-9-12h5Z M27 35v7" />
+          </svg>
+          <div>
+            <h1>ForAlign</h1>
+            <small>Forest point cloud registration</small>
+          </div>
+        </div>
+        <div id="badge" class="tag"></div>
+      </header>
+      <section>
+        <nav id="steps" aria-label="Registration stage"></nav>
+        <div class="group">
+          <nav id="views" aria-label="Camera view">
+            <button data-view="orbit">3D</button><button data-view="top">Top</button
+            ><button data-view="side">Front</button>
+          </nav>
+          <button id="reset">Reset view</button>
+        </div>
+      </section>
+      <figure>
+        <canvas
+          aria-label="Interactive point cloud overlay. Use the stage and camera buttons to compare scans."
+        ></canvas>
+        <figcaption>
+          <div class="key">
+            <label style="color: var(--teal)"
+              ><input id="showTls" type="checkbox" checked />TLS · reference</label
+            >
+            <label style="color: var(--gold)"
+              ><input id="showDls" type="checkbox" checked />DLS · moving</label
+            >
+          </div>
+          <small>Drag to orbit &nbsp;·&nbsp; Shift + drag to pan &nbsp;·&nbsp; Scroll to zoom</small>
+        </figcaption>
+      </figure>
+      <div id="stats"></div>
+      <details>
+        <summary>Final transformation matrix &nbsp;·&nbsp; DLS → TLS</summary>
+        <pre id="matrix"></pre>
+      </details>
+      <footer><span id="sampling"></span><span id="caution"></span></footer>
+    </main>
+    <script id="data" type="application/json">
+      __FORALIGN_DATA__
+    </script>
+    <script>
+      "use strict";
+      const el = (id) => document.getElementById(id);
+      const run = JSON.parse(el("data").textContent);
+      const canvas = document.querySelector("canvas"),
+        ctx = canvas.getContext("2d");
+      const stages = [{ title: "Input", points: run.dls }];
+      const teal = "#6be0c6",
+        amber = "#ffad68";
+      const format = (x) => x.toLocaleString("en-US");
+      const distance = (x) => x.toFixed(4) + " m";
+
+      function projectScan(matrix) {
+        return run.dls.map(([x, y, z]) =>
+          matrix.slice(0, 3).map((r) => r[0] * x + r[1] * y + r[2] * z + r[3]),
+        );
+      }
+      if (run.coarse) stages.push({ title: "Coarse", points: projectScan(run.coarse.matrix) });
+      if (run.fine) stages.push({ title: "Refined", points: projectScan(run.matrix) });
+      let stage = canvas.clientWidth >= 730 ? -1 : stages.length - 1;
+      const layer = document.createElement("canvas"),
+        ink = layer.getContext("2d");
+      stages.forEach(({ title }, index) => {
+        const button = document.createElement("button");
+        button.textContent = title;
+        button.onclick = () => {
+          stage = index;
+          draw();
+        };
+        el("steps").appendChild(button);
+      });
+      const compare = document.createElement("button");
+      compare.textContent = "Compare";
+      compare.onclick = () => {
+        stage = -1;
+        draw();
+      };
+      el("steps").appendChild(compare);
+      el("badge").textContent = run.demo ? "Synthetic plot" : "DLS → TLS";
+      el("sampling").textContent =
+        "Preview · " +
+        format(run.tls.length + run.dls.length) +
+        " sampled points · coordinates in metres";
+      el("caution").textContent = run.demo
+        ? "Synthetic data only. Pose RMSE uses the known transform."
+        : "Fit residuals do not measure independent accuracy.";
+      el("matrix").textContent = run.matrix
+        .map((row) => row.map((x) => x.toFixed(8).padStart(14)).join(" "))
+        .join("\n");
+      function metric(label, value, color) {
+        const card = document.createElement("div");
+        card.className = "stat";
+        const head = document.createElement("span"),
+          number = document.createElement("b");
+        head.textContent = label;
+        number.textContent = value;
+        if (color) number.style.color = color;
+        card.append(head, number);
+        el("stats").appendChild(card);
+      }
+      metric("TLS points", format(run.tls_count), teal);
+      metric("DLS points", format(run.dls_count), amber);
+      if (run.coarse) {
+        metric("Matched trees", format(run.coarse.pairs));
+        metric("Coarse base RMSE", distance(run.coarse.tree_rmse_m));
+      }
+      if (run.fine) {
+        const steps = run.fine.history;
+        metric("Final plane MAE", distance(steps[steps.length - 1].plane_mae));
+        metric(
+          "ICP · " + steps.length + (steps.length === 1 ? " step" : " steps"),
+          run.fine.converged ? "Converged" : "Limit reached",
+          run.fine.converged ? teal : amber,
+        );
+      }
+      if (run.demo) metric("Pose RMSE", distance(run.demo.pose_rmse_m));
+
+      const lo = [Infinity, Infinity, Infinity],
+        hi = [-Infinity, -Infinity, -Infinity];
+      for (const xyz of run.tls)
+        for (let i = 0; i < 3; i++) {
+          lo[i] = Math.min(lo[i], xyz[i]);
+          hi[i] = Math.max(hi[i], xyz[i]);
+        }
+      const center = lo.map((x, i) => (x + hi[i]) / 2);
+      const extents = hi.map((x, i) => x - lo[i]);
+      let yaw, pitch, zoom, dx, dy, view;
+      const presets = { orbit: [-0.47, 0.325], top: [0, Math.PI / 2], side: [0, 0] };
+      function camera(mode) {
+        view = mode;
+        [yaw, pitch] = presets[mode];
+        zoom = 1;
+        dx = 0;
+        dy = 0;
+        draw();
+      }
+      function draw() {
+        const full = canvas.clientWidth,
+          h = canvas.clientHeight,
+          ratio = Math.min(2, devicePixelRatio);
+        if (canvas.width !== Math.round(full * ratio) || canvas.height !== Math.round(h * ratio)) {
+          canvas.width = Math.round(full * ratio);
+          canvas.height = Math.round(h * ratio);
+        }
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.clearRect(0, 0, full, h);
+        compare.hidden = full < 730;
+        if (compare.hidden && stage === -1) stage = stages.length - 1;
+        [...el("steps").children].forEach((b, i) =>
+          b.setAttribute("aria-pressed", b === compare ? stage === -1 : i === stage),
+        );
+        [...el("views").children].forEach((b) =>
+          b.setAttribute("aria-pressed", b.dataset.view === view),
+        );
+        if (stage === -1) {
+          const half = Math.floor(full / 2);
+          drawPanel(0, half, h, ratio, 0);
+          drawPanel(half, full - half, h, ratio, stages.length - 1);
+          ctx.fillStyle = "#3c5154";
+          ctx.fillRect(half, 0, 1, h);
+        } else {
+          drawPanel(0, full, h, ratio, stage);
+        }
+      }
+      function drawPanel(left, w, h, ratio, index) {
+        ctx.save();
+        ctx.translate(left, 0);
+        ctx.beginPath();
+        ctx.rect(0, 0, w, h);
+        ctx.clip();
+        if (layer.width !== Math.round(w * ratio) || layer.height !== Math.round(h * ratio)) {
+          layer.width = Math.round(w * ratio);
+          layer.height = Math.round(h * ratio);
+        }
+        ink.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const c = Math.cos(yaw),
+          s = Math.sin(yaw),
+          u = Math.cos(pitch),
+          v = Math.sin(pitch);
+        const [a, b, d] = extents;
+        const width = Math.abs(c) * a + Math.abs(s) * b;
+        const height = Math.abs(v) * (Math.abs(s) * a + Math.abs(c) * b) + Math.abs(u) * d;
+        const scale = zoom * 0.9 * Math.min(w / Math.max(width, 0.01), h / Math.max(height, 0.01));
+        const ox = w * 0.5 + dx,
+          oy = h * 0.5 + dy;
+        function point(x, y, z) {
+          x -= center[0];
+          y -= center[1];
+          z -= center[2];
+          return [ox + scale * (c * x - s * y), oy - scale * ((s * x + c * y) * v + z * u)];
+        }
+        function line(p, q) {
+          ctx.beginPath();
+          ctx.moveTo(...p);
+          ctx.lineTo(...q);
+          ctx.stroke();
+        }
+        const unit = Math.pow(10, Math.floor(Math.log10(90 / scale)));
+        const step = unit * [1, 2, 5, 10].find((n) => n * unit * scale >= 55);
+        ctx.strokeStyle = "#263b3e";
+        ctx.lineWidth = 0.75;
+        const gridZ = lo[2];
+        for (let i = -16; i <= 16; i++) {
+          const x = center[0] + i * step,
+            y = center[1] + i * step;
+          line(point(x, center[1] - 16 * step, gridZ), point(x, center[1] + 16 * step, gridZ));
+          line(point(center[0] - 16 * step, y, gridZ), point(center[0] + 16 * step, y, gridZ));
+        }
+        function plot(points, color) {
+          ink.clearRect(0, 0, w, h);
+          ink.fillStyle = color;
+          ink.globalAlpha = 0.76;
+          const size = Math.min(3, Math.max(1.25, 1.38 * Math.sqrt(zoom)));
+          for (const [X, Y, Z] of points) {
+            const x = X - center[0],
+              y = Y - center[1],
+              z = Z - center[2];
+            ink.fillRect(
+              ox + scale * (c * x - s * y),
+              oy - scale * ((s * x + c * y) * v + z * u),
+              size,
+              size,
+            );
+          }
+          ctx.drawImage(layer, 0, 0, w, h);
+        }
+        ctx.globalCompositeOperation = "screen";
+        ctx.globalAlpha = 0.93;
+        if (el("showTls").checked) plot(run.tls, teal);
+        if (el("showDls").checked) plot(stages[index].points, amber);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = "#b0c0be";
+        ctx.fillStyle = "#d5e3e2";
+        ctx.font = "12px ui-monospace,monospace";
+        ctx.lineWidth = 1.4;
+        line([20, h - 20], [20 + step * scale, h - 20]);
+        for (const x of [20, 20 + step * scale]) line([x, h - 25], [x, h - 17]);
+        ctx.fillText(Number(step.toPrecision(2)) + " m", 20, h - 31);
+        ctx.fillText(
+          stages[index].title + "  /  " + (view === "top" ? "XY" : view === "side" ? "XZ" : "3D"),
+          18,
+          26,
+        );
+        ctx.restore();
+      }
+      for (const b of el("views").children) b.onclick = () => camera(b.dataset.view);
+      el("reset").onclick = () => camera("orbit");
+      el("showTls").onchange = el("showDls").onchange = draw;
+      let drag = null;
+      canvas.onpointerdown = (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        drag = [e.clientX, e.clientY];
+      };
+      canvas.onpointermove = (e) => {
+        if (!drag) return;
+        const x = e.clientX - drag[0],
+          y = e.clientY - drag[1];
+        if (e.shiftKey) {
+          dx += x;
+          dy += y;
+        } else {
+          view = "orbit";
+          yaw += x / 120;
+          pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + y / 120));
+        }
+        drag = [e.clientX, e.clientY];
+        draw();
+      };
+      canvas.onlostpointercapture = () => {
+        drag = null;
+      };
+      canvas.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          zoom = Math.min(50, Math.max(0.02, zoom * Math.exp(-e.deltaY * 0.001)));
+          draw();
+        },
+        { passive: false },
+      );
+      camera("orbit");
+      window.addEventListener("resize", draw);
+    </script>
+  </body>
+</html>
