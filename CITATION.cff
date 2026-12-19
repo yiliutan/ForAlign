@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: ForAlign
+message: "Please cite the article below when using ForAlign."
+authors:
+  - family-names: Tan
+    given-names: Yiliu
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: Automated registration of forest point clouds from terrestrial and drone platforms using structural features
+  authors:
+    - {family-names: Tan, given-names: Yiliu}
+    - {family-names: Xu, given-names: Xin}
+    - {family-names: You, given-names: Hangkai}
+    - {family-names: Zhang, given-names: Yupan}
+    - {family-names: Wang, given-names: Di}
+    - {family-names: Onda, given-names: Yuichi}
+    - {family-names: Gomi, given-names: Takashi}
+    - {family-names: Wang, given-names: Xinwei}
+    - {family-names: Chen, given-names: Min}
+  journal: ISPRS Journal of Photogrammetry and Remote Sensing
+  volume: 223
+  start: 28
+  end: 45
+  year: 2025
+  doi: 10.1016/j.isprsjprs.2025.02.023

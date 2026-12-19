@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foralign"
+version = "0.1.0.dev1"
+description = "Rigid registration of terrestrial and drone laser scans of forests"
+authors = [{name = "Yiliu Tan"}]
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "hdbscan>=0.8.40",
+    "tomli>=2; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+full = ["open3d>=0.19"]
+notebook = ["ipykernel>=6", "matplotlib>=3.7"]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+foralign = "foralign.cli:main"
+
+[project.urls]
+Paper = "https://doi.org/10.1016/j.isprsjprs.2025.02.023"
+Repository = "https://github.com/yiliutan/ForAlign"
+"Original notebooks" = "https://github.com/yiliutan/ForAlign/tree/6c3afdecada0c8eeb7ccc0abbbe5d498de059c79/code"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+foralign = ["*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
